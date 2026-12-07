@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Hygiene Monitoring System</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="app-shell">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">✦</div>
+            <div>
+                <h2>HYGIENE<span>OS</span></h2>
+                <p>MONITORING PLATFORM</p>
+            </div>
+        </div>
+
+        <div class="sidebar-label">WORKSPACE</div>
+
+        <nav>
+            <a href="#dashboard" class="nav-link active">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="#monitoring" class="nav-link">
+                <span>◉</span> Live Monitoring
+            </a>
+
+            <a href="#alerts" class="nav-link">
+                <span>⚑</span> Alerts & Events
+            </a>
+
+            <a href="#analytics" class="nav-link">
+                <span>▥</span> Analytics
+            </a>
+
+            <a href="#architecture" class="nav-link">
+                <span>⌘</span> Architecture
+            </a>
+
+            <a href="#about" class="nav-link">
+                <span>ⓘ</span> About Project
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="connection-card">
+                <div class="connection-top">
+                    <span class="connection-dot"></span>
+                    <span>DEMO ENVIRONMENT</span>
+                </div>
+                <p>Simulation mode active</p>
+                <small>Browser-based prototype</small>
+            </div>
+
+            <div class="sidebar-footer">
+                SMART HYGIENE SYSTEM<br>
+                <span>PROJECT VERSION 2.0</span>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <p class="eyebrow">MONITORING CENTRE / OVERVIEW</p>
+                <h1 id="pageTitle">Dashboard</h1>
+            </div>
+
+            <div class="topbar-actions">
+
+                <div class="system-clock">
+                    <span class="clock-dot"></span>
+                    <span id="clock">--:--:--</span>
+                </div>
+
+                <button class="sound-button" id="soundToggle">
+                    ♫ <span id="soundText">Sound OFF</span>
+                </button>
+
+                <div class="profile">
+                    <div class="profile-avatar">SH</div>
+                    <div>
+                        <strong>Administrator</strong>
+                        <small>System Operator</small>
+                    </div>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <div class="emergency-banner" id="emergencyBanner">
+            <span class="emergency-symbol">⚠</span>
+            <div>
+                <strong>CRITICAL CONDITION DETECTED</strong>
+                <p id="emergencyMessage">Immediate attention required.</p>
+            </div>
+            <button onclick="silenceAlarm()">SILENCE ALARM</button>
+        </div>
+
+
+        <!-- DASHBOARD -->
+
+        <section id="dashboard" class="page-section active">
+
+            <div class="hero-panel">
+
+                <div class="hero-content">
+                    <div class="hero-tag">
+                        <span></span> SMART ENVIRONMENTAL INTELLIGENCE
+                    </div>
+
+                    <h2>Monitor better.<br><span>Maintain healthier spaces.</span></h2>
+
+                    <p>
+                        A centralized hygiene monitoring interface designed
+                        to track environmental conditions, identify abnormal
+                        readings and support timely intervention.
+                    </p>
+
+                    <a href="#monitoring" class="gold-button">
+                        Explore Monitoring <span>→</span>
+                    </a>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="visual-orbit orbit-one"></div>
+                    <div class="visual-orbit orbit-two"></div>
+                    <div class="visual-core">
+                        <span>✦</span>
+                    </div>
+                    <div class="visual-caption">HYGIENE<br>INTELLIGENCE</div>
+                </div>
+
+            </div>
+
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">SYSTEM OVERVIEW</p>
+                    <h2>Operational Summary</h2>
+                </div>
+                <span class="live-label"><span></span> LIVE DEMO</span>
+            </div>
+
+
+            <div class="overview-grid">
+
+                <div class="overview-card">
+                    <div class="overview-icon navy-icon">◉</div>
+                    <p>MONITORING MODULES</p>
+                    <h2>05</h2>
+                    <small>Environmental parameters</small>
+                </div>
+
+                <div class="overview-card">
+                    <div class="overview-icon gold-icon">♧</div>
+                    <p>HANDWASH EVENTS</p>
+                    <h2 id="handwashCount">12</h2>
+                    <small>Recorded activity events</small>
+                </div>
+
+                <div class="overview-card">
+                    <div class="overview-icon red-icon">⚑</div>
+                    <p>ACTIVE ALERTS</p>
+                    <h2 id="activeAlertCount">00</h2>
+                    <small>Conditions requiring attention</small>
+                </div>
+
+                <div class="overview-card">
+                    <div class="overview-icon green-icon">✓</div>
+                    <p>SYSTEM CONDITION</p>
+                    <h2 id="systemStatus">NORMAL</h2>
+                    <small id="systemStatusDescription">All parameters within demo limits</small>
+                </div>
+
+            </div>
+
+
+            <div class="dashboard-grid">
+
+                <div class="panel health-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <p class="eyebrow">SYSTEM PERFORMANCE</p>
+                            <h3>Overall System Health</h3>
+                        </div>
+                        <span class="mini-badge">LIVE</span>
+                    </div>
+
+                    <div class="health-content">
+                        <div class="health-ring" id="healthRing">
+                            <div class="health-ring-inner">
+                                <strong id="healthValue">100%</strong>
+                                <span>HEALTH SCORE</span>
+                            </div>
+                        </div>
+
+                        <div class="health-description">
+                            <h3 id="healthTitle">Everything looks good</h3>
+                            <p id="healthDescription">
+                                All simulated monitoring parameters are currently
+                                within their configured operating ranges.
+                            </p>
+                            <div class="health-legend">
+                                <span><i class="legend-dot normal"></i> Normal</span>
+                                <span><i class="legend-dot warning"></i> Warning</span>
+                                <span><i class="legend-dot critical"></i> Critical</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="panel activity-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <p class="eyebrow">RECENT ACTIVITY</p>
+                            <h3>System Event Stream</h3>
+                        </div>
+                        <a href="#alerts">View all →</a>
+                    </div>
+
+                    <div id="recentActivity" class="activity-list">
+                        <div class="empty-state">Waiting for system activity...</div>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- LIVE MONITORING -->
+
+        <section id="monitoring" class="page-section">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">REAL-TIME PARAMETERS</p>
+                    <h2>Environmental Monitoring</h2>
+                    <p class="section-description">
+                        Monitor simulated readings from all five hygiene modules.
+                    </p>
+                </div>
+
+                <span class="live-label"><span></span> MONITORING ACTIVE</span>
+            </div>
+
+
+            <div class="sensor-grid">
+
+                <div class="sensor-card" id="handwashCard">
+                    <div class="sensor-top">
+                        <div class="sensor-icon">♧</div>
+                        <span class="status-badge normal" id="handwashStatus">TRACKING</span>
+                    </div>
+                    <p class="sensor-name">HANDWASH ACTIVITY</p>
+                    <div class="sensor-reading">
+                        <strong id="handwashValue">12</strong>
+                        <span>Events</span>
+                    </div>
+                    <p class="sensor-description">Recorded activity count</p>
+                    <div class="sensor-footer">IR SENSOR CONCEPT</div>
+                </div>
+
+
+                <div class="sensor-card" id="waterCard">
+                    <div class="sensor-top">
+                        <div class="sensor-icon">◈</div>
+                        <span class="status-badge normal" id="waterStatus">NORMAL</span>
+                    </div>
+                    <p class="sensor-name">WATER QUALITY</p>
+                    <div class="sensor-reading">
+                        <strong id="waterValue">7.2</strong>
+                        <span>pH</span>
+                    </div>
+                    <p class="sensor-description">Illustrative pH reading</p>
+                    <div class="sensor-footer">pH SENSOR CONCEPT</div>
+                </div>
+
+
+                <div class="sensor-card" id="dustbinCard">
+                    <div class="sensor-top">
+                        <div class="sensor-icon">▤</div>
+                        <span class="status-badge normal" id="dustbinStatus">NORMAL</span>
+                    </div>
+                    <p class="sensor-name">DUSTBIN CAPACITY</p>
+                    <div class="sensor-reading">
+                        <strong id="dustbinValue">35</strong>
+                        <span>% Full</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill" id="dustbinProgress"></div>
+                    </div>
+                    <p class="sensor-description">Estimated fill-level percentage</p>
+                    <div class="sensor-footer">ULTRASONIC SENSOR CONCEPT</div>
+                </div>
+
+
+                <div class="sensor-card" id="temperatureCard">
+                    <div class="sensor-top">
+                        <div class="sensor-icon">♨</div>
+                        <span class="status-badge normal" id="temperatureStatus">NORMAL</span>
+                    </div>
+                    <p class="sensor-name">TEMPERATURE</p>
+                    <div class="sensor-reading">
+                        <strong id="temperatureValue">28</strong>
+                        <span>°C</span>
+                    </div>
+                    <p class="sensor-description">Ambient temperature</p>
+                    <div class="sensor-footer">DHT11 SENSOR CONCEPT</div>
+                </div>
+
+
+                <div class="sensor-card" id="humidityCard">
+                    <div class="sensor-top">
+                        <div class="sensor-icon">◌</div>
+                        <span class="status-badge normal" id="humidityStatus">NORMAL</span>
+                    </div>
+                    <p class="sensor-name">HUMIDITY</p>
+                    <div class="sensor-reading">
+                        <strong id="humidityValue">60</strong>
+                        <span>%</span>
+                    </div>
+                    <p class="sensor-description">Relative humidity</p>
+                    <div class="sensor-footer">DHT11 SENSOR CONCEPT</div>
+                </div>
+
+            </div>
+
+
+            <div class="panel demo-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <p class="eyebrow">INTERACTIVE DEMONSTRATION</p>
+                        <h3>Scenario Simulation Centre</h3>
+                    </div>
+                    <span class="mini-badge">DEMO CONTROLS</span>
+                </div>
+
+                <p class="section-description">
+                    Select a scenario to demonstrate how the monitoring
+                    interface responds to changing environmental conditions.
+                </p>
+
+                <div class="scenario-grid">
+
+                    <button class="scenario-button normal-scenario" onclick="simulateNormal()">
+                        <span>✓</span>
+                        <strong>Normal Conditions</strong>
+                        <small>Restore standard readings</small>
+                    </button>
+
+                    <button class="scenario-button" onclick="simulateHandwash()">
+                        <span>♧</span>
+                        <strong>Handwash Event</strong>
+                        <small>Record activity event</small>
+                    </button>
+
+                    <button class="scenario-button warning-scenario" onclick="simulateWater()">
+                        <span>◈</span>
+                        <strong>Abnormal Water pH</strong>
+                        <small>Trigger water alert</small>
+                    </button>
+
+                    <button class="scenario-button warning-scenario" onclick="simulateDustbin()">
+                        <span>▤</span>
+                        <strong>Dustbin Full</strong>
+                        <small>Trigger capacity alert</small>
+                    </button>
+
+                    <button class="scenario-button critical-scenario" onclick="simulateTemperature()">
+                        <span>♨</span>
+                        <strong>High Temperature</strong>
+                        <small>Trigger critical alert</small>
+                    </button>
+
+                    <button class="scenario-button critical-scenario" onclick="simulateHumidity()">
+                        <span>◌</span>
+                        <strong>High Humidity</strong>
+                        <small>Trigger critical alert</small>
+                    </button>
+
+                </div>
+
+                <div class="simulation-note">
+                    <span>ⓘ</span>
+                    Demonstration readings are simulated in the browser.
+                    They are not received from physical sensors.
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ALERTS -->
+
+        <section id="alerts" class="page-section">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">EVENT MANAGEMENT</p>
+                    <h2>Alerts & Event Records</h2>
+                    <p class="section-description">
+                        Review current conditions and previously recorded events.
+                    </p>
+                </div>
+
+                <button class="outline-button" onclick="downloadCSV()">↓ Export Records</button>
+            </div>
+
+
+            <div class="alert-summary-grid">
+                <div class="alert-summary-card">
+                    <span>ACTIVE ALERTS</span>
+                    <strong id="alertPageActive">0</strong>
+                </div>
+                <div class="alert-summary-card">
+                    <span>CRITICAL EVENTS</span>
+                    <strong id="criticalCount">0</strong>
+                </div>
+                <div class="alert-summary-card">
+                    <span>TOTAL RECORDS</span>
+                    <strong id="totalRecords">0</strong>
+                </div>
+            </div>
+
+
+            <div class="panel records-panel">
+                <div class="panel-heading">
+                    <div>
+                        <p class="eyebrow">CURRENT CONDITIONS</p>
+                        <h3>Active Alerts</h3>
+                    </div>
+                </div>
+
+                <div id="currentAlerts" class="current-alerts">
+                    <div class="empty-state">No active alerts. All monitored conditions are normal.</div>
+                </div>
+            </div>
+
+
+            <div class="panel records-panel">
+                <div class="panel-heading">
+                    <div>
+                        <p class="eyebrow">AUDIT TRAIL</p>
+                        <h3>Monitoring Event History</h3>
+                    </div>
+
+                    <button class="text-button" onclick="clearHistory()">Clear History</button>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>TIME</th>
+                                <th>MODULE</th>
+                                <th>EVENT / READING</th>
+                                <th>SEVERITY</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historyTable">
+                            <tr><td colspan="4" class="empty-table">No records available.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ANALYTICS -->
+
+        <section id="analytics" class="page-section">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">DATA INSIGHTS</p>
+                    <h2>Monitoring Analytics</h2>
+                    <p class="section-description">
+                        Visual representation of simulated monitoring trends.
+                    </p>
+                </div>
+            </div>
+
+
+            <div class="analytics-grid">
+
+                <div class="panel chart-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <p class="eyebrow">WASTE MANAGEMENT</p>
+                            <h3>Dustbin Fill-Level Trend</h3>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="dustbinChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="panel chart-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <p class="eyebrow">ENVIRONMENTAL CONDITIONS</p>
+                            <h3>Temperature & Humidity</h3>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="environmentChart"></canvas>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ARCHITECTURE -->
+
+        <section id="architecture" class="page-section">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">TECHNICAL FRAMEWORK</p>
+                    <h2>System Architecture</h2>
+                    <p class="section-description">
+                        Conceptual architecture of the proposed IoT-based solution.
+                    </p>
+                </div>
+            </div>
+
+
+            <div class="panel architecture-panel">
+
+                <div class="architecture-flow">
+
+                    <div class="architecture-block">
+                        <div class="architecture-icon">◉</div>
+                        <h3>INPUT LAYER</h3>
+                        <p>IR Sensor</p>
+                        <p>pH Sensor</p>
+                        <p>Ultrasonic Sensor</p>
+                        <p>DHT11 Sensor</p>
+                    </div>
+
+                    <div class="flow-arrow">→</div>
+
+                    <div class="architecture-block highlighted-block">
+                        <div class="architecture-icon">▣</div>
+                        <h3>PROCESSING LAYER</h3>
+                        <p>ESP32 Microcontroller</p>
+                        <p>Data Processing</p>
+                        <p>Threshold Evaluation</p>
+                    </div>
+
+                    <div class="flow-arrow">→</div>
+
+                    <div class="architecture-block">
+                        <div class="architecture-icon">⌘</div>
+                        <h3>COMMUNICATION</h3>
+                        <p>Wi-Fi Connectivity</p>
+                        <p>Cloud Integration</p>
+                        <p>Data Transmission</p>
+                    </div>
+
+                    <div class="flow-arrow">→</div>
+
+                    <div class="architecture-block">
+                        <div class="architecture-icon">▦</div>
+                        <h3>OUTPUT LAYER</h3>
+                        <p>Web Dashboard</p>
+                        <p>LCD Display</p>
+                        <p>LED Indicators</p>
+                        <p>Buzzer Alerts</p>
+                    </div>
+
+                </div>
+
+                <div class="architecture-note">
+                    <strong>Implementation note:</strong>
+                    This architecture represents the proposed hardware system.
+                    The current CSP demonstration is implemented as a browser-based
+                    digital prototype using simulated readings.
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ABOUT -->
+
+        <section id="about" class="page-section">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">PROJECT INFORMATION</p>
+                    <h2>About the System</h2>
+                </div>
+            </div>
+
+            <div class="panel about-panel">
+
+                <div class="about-emblem">✦</div>
+
+                <h2>Smart Hygiene Monitoring System</h2>
+
+                <p>
+                    The Smart Hygiene Monitoring System is a proposed
+                    technology-assisted solution designed to support hygiene
+                    awareness and environmental monitoring in shared spaces.
+                </p>
+
+                <p>
+                    The proposed system combines handwashing activity tracking,
+                    water pH monitoring, waste-bin fill-level estimation and
+                    ambient temperature and humidity monitoring.
+                </p>
+
+                <p>
+                    A centralized dashboard presents monitoring information,
+                    highlights abnormal readings and maintains event records
+                    to support timely attention and better hygiene management.
+                </p>
+
+                <div class="about-tags">
+                    <span>IoT Concept</span>
+                    <span>Environmental Monitoring</span>
+                    <span>Smart Hygiene</span>
+                    <span>Digital Prototype</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <footer class="footer">
+            <span>SMART HYGIENE MONITORING SYSTEM</span>
+            <span>DESIGNED FOR COMMUNITY HYGIENE AWARENESS</span>
+        </footer>
+
+    </main>
+
+</div>
+
+
+<div id="toast" class="toast"></div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
